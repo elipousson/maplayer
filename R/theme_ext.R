@@ -1,8 +1,7 @@
 #' Modify the text, margins, or legend for a ggplot theme
 #'
-#' Helper functions for modifying a ggplot theme. The "replace" and "update"
-#' options for the method parameter are not currently working; keeping method =
-#' NULL or method = "set" is recommended.
+#' Helper functions for modifying a ggplot theme. If `method` is `NULL` the
+#' theme is returned without being applied to the active theme.
 #'
 #' @param font_family Font family, Default: 'Helvetica' If `NULL`, font_family
 #'   is pulled from current set theme which is helpful for resetting all text
@@ -25,7 +24,7 @@
 #' @param justification If `NULL`, justification is set to "center"; defaults to
 #'   `NULL`. Use justification to set legend position if `inset = FALSE`.
 #'   Supports "topleft", "bottomleft", "topright", or "bottomright" values.
-#' @param margin Margin distance, a margin style supported by [get_margin()] or
+#' @param margin Margin distance, a margin style supported by [sfext::get_margin()] or
 #'   a margin object; defaults to 10.
 #' @param unit Legend margin units; defaults to 'pt'.
 #' @param inset If `TRUE` and position is "topleft", "bottomleft", "topright",
@@ -429,15 +428,22 @@ make_legend_title <- function(title = NULL) {
 }
 
 
+#' Apply a theme using the requested method
+#'
+#' "set" replaces the active theme, "update" adds the elements to the active
+#' theme (`+`), and "replace" overwrites whole elements (`%+replace%`).
+#'
 #' @noRd
-#' @importFrom ggplot2 theme_set theme_update theme_replace
+#' @importFrom ggplot2 get_theme set_theme
 theme_method <- function(x, method = NULL) {
   method <- match.arg(method, c("set", "update", "replace"))
 
-  switch(
+  new_theme <- switch(
     method,
-    "set" = ggplot2::theme_set(x),
-    "update" = ggplot2::theme_update(x),
-    "replace" = ggplot2::theme_replace(x)
+    "set" = x,
+    "update" = ggplot2::get_theme() + x,
+    "replace" = ggplot2::`%+replace%`(ggplot2::get_theme(), x)
   )
+
+  ggplot2::set_theme(new_theme)
 }

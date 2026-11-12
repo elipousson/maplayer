@@ -70,7 +70,7 @@ modifying theme ("set", "update", or "replace"); defaults to \code{NULL}.}
 
 \item{...}{Additional parameters passed to \code{\link[ggplot2:theme]{ggplot2::theme()}}.}
 
-\item{margin}{Margin distance, a margin style supported by \code{\link[=get_margin]{get_margin()}} or
+\item{margin}{Margin distance, a margin style supported by \code{\link[sfext:get_margin]{sfext::get_margin()}} or
 a margin object; defaults to 10.}
 
 \item{paper}{Paper, Default: 'letter'.}
@@ -117,9 +117,8 @@ legends. Defaults to 0.05.}
 \item{title}{Attributes to use for legend.title text (e.g. face and align).}
 }
 \description{
-Helper functions for modifying a ggplot theme. The "replace" and "update"
-options for the method parameter are not currently working; keeping method =
-NULL or method = "set" is recommended.
+Helper functions for modifying a ggplot theme. If \code{method} is \code{NULL} the
+theme is returned without being applied to the active theme.
 }
 \seealso{
 \itemize{
