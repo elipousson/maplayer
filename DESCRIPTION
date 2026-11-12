@@ -1,7 +1,7 @@
 Type: Package
 Package: maplayer
 Title: Make Map Layers With ggplot2
-Version: 0.1.0.9003
+Version: 0.2.0
 Authors@R: 
     person("Eli", "Pousson", , "eli.pousson@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8280-1706"))
@@ -13,7 +13,7 @@ URL: https://github.com/elipousson/maplayer,
     https://elipousson.github.io/maplayer/
 BugReports: https://github.com/elipousson/maplayer/issues
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)
 Imports: 
     cli (>= 3.4.0),
     cliExtras (>= 0.1.0),
@@ -69,4 +69,4 @@ Config/testthat/parallel: true
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1.9000

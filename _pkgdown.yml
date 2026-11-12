@@ -2,6 +2,11 @@ url: https://elipousson.github.io/maplayer/
 template:
   bootstrap: 5
 reference:
+- title: Geoms and stats for sf data
+  contents:
+  - '`geom_sf_mask`'
+  - '`geom_sf_location`'
+  - '`maplayer-ggproto`'
 - title: Location layers for ggplot2 maps
   contents:
   - '`layer_location_data`'

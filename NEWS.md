@@ -1,4 +1,10 @@
-# maplayer (development version)
+# maplayer 0.2.0
+
+- Add `geom_sf_mask()`/`stat_sf_mask()` and `geom_sf_location()`/`stat_sf_location()`, with the exported ggproto objects `StatSfMask`, `GeomSfMask`, and `StatSfLocation`. They extend `StatSf`/`GeomSf` following the ggplot2 extension guide, so the mask and location subset are computed at build time from the layer's (possibly inherited) data. `layer_mask()` now delegates to `geom_sf_mask()`.
+- `theme_text()`, `theme_margin()`, and `theme_legend()` now apply `method = "update"` and `method = "replace"` correctly (using `get_theme()` and `set_theme()`); previously both were silently ineffective. The theme tests no longer rely on brittle S7 print snapshots.
+- `layer_neatline()` now declares the CRS of its limits with `default_crs` (new argument, defaults to the CRS of the bounding box the limits are computed from). Previously the limits were read in the plot's CRS, which is set by the first sf layer, so a neatline for data in a different CRS (e.g. `ggplot() + layer_location_data(data = nc) + layer_neatline(data = nc[1, ])`, which is how the `layer_neatline()` examples were written) silently produced a blank or wildly mis-scaled map.
+- **Breaking:** `layer_neatline()` (and `layer_mask(neatline = TRUE)`) now default to `expand = NULL`, which does not pad the panel when limits are set from `data`, `dist`, `xlim`, or `ylim`. `coord_sf()` pads the panel by 5% by default, which left a gap between a mask (or any layer sized to the limits) and the frame and axes. Pass `expand = TRUE` to restore the padding. The plot margin is only zeroed when `expand = FALSE` is passed explicitly.
+- Require `R (>= 4.1.0)` (was `>= 2.10`, which the package's dependencies never allowed) and exclude `dev/` from the build.
 
 - Improve `labs_ext()` handling of blank values, drop `use_md` feature, and add new `source_note` argument.
 - Rename `theme_sf_axes()` to `theme_sf_axis()` and fix handling of axis.text.x and axis.text.y theme elements. (2024-02-21)
