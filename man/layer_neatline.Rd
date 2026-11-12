@@ -20,7 +20,7 @@ layer_neatline(
   linewidth = 0.5,
   linetype = "solid",
   bgcolor = "white",
-  expand = TRUE,
+  expand = NULL,
   hide_grid = TRUE,
   label_axes = "----",
   axis.title = NULL,
@@ -38,6 +38,7 @@ layer_neatline(
   default_plot_margin = ggplot2::margin(1, 1, 1, 1),
   xlim = NULL,
   ylim = NULL,
+  default_crs = NULL,
   ...
 )
 
@@ -99,13 +100,13 @@ simple feature collection with \code{as_sfc()}..}
 \item{bgcolor}{Fill color of panel background; defaults to "white". If
 "none", panel background is set to \code{\link[ggplot2:element_blank]{ggplot2::element_blank()}}}
 
-\item{expand}{If \code{TRUE}, the default, adds a small expansion factor to
-the limits to ensure that data and axes don't overlap. If \code{FALSE},
-limits are taken exactly from the data or \code{xlim}/\code{ylim}.
-Giving a logical vector will separately control the expansion for the four
-directions (top, left, bottom and right). The \code{expand} argument will be
-recycled to length 4 if necessary. Alternatively, can be a named logical
-vector to control a single direction, e.g. \code{expand = c(bottom = FALSE)}.}
+\item{expand}{If \code{NULL} (the default), the panel is not padded when limits
+are set (from \code{data}, \code{dist}, \code{xlim}, or \code{ylim}) so that the frame and axes
+line up exactly with the limits, and with anything sized to them such as
+\code{\link[=layer_mask]{layer_mask()}}. The panel is padded when there are no limits. Set \code{TRUE} or
+\code{FALSE} to override. \code{coord_sf()} pads the panel by 5\% by default, which
+leaves a gap between a mask (or any layer filtered to the limits) and the
+panel border. \code{expand = FALSE} also sets the plot margin to zero.}
 
 \item{hide_grid}{If \code{TRUE}, hide grid lines. Default: \code{TRUE}}
 
@@ -139,6 +140,11 @@ limits along the other direction. Therefore, it is best to always specify limits
 for both x and y. Third, specifying limits via position scales or \code{xlim()}/\code{ylim()}
 is strongly discouraged, as it can result in data points being dropped from the plot even
 though they would be visible in the final plot region.}
+
+\item{default_crs}{CRS the limits are specified in, passed to
+\code{\link[ggplot2:coord_sf]{ggplot2::coord_sf()}}. Defaults to the CRS of the bounding box the limits
+are computed from, so the neatline is correct even when the plot CRS (set
+by the first sf layer) differs from the CRS of \code{data}.}
 
 \item{...}{Additional parameters passed to \code{\link[ggplot2:coord_sf]{ggplot2::coord_sf()}}.}
 

@@ -28,6 +28,17 @@
 #' @inheritParams ggplot2::coord_sf
 #' @inheritParams ggplot2::theme
 #' @inheritParams sfext::st_bbox_ext
+#' @param expand If `NULL` (the default), the panel is not padded when limits
+#'   are set (from `data`, `dist`, `xlim`, or `ylim`) so that the frame and axes
+#'   line up exactly with the limits, and with anything sized to them such as
+#'   [layer_mask()]. The panel is padded when there are no limits. Set `TRUE` or
+#'   `FALSE` to override. `coord_sf()` pads the panel by 5% by default, which
+#'   leaves a gap between a mask (or any layer filtered to the limits) and the
+#'   panel border. `expand = FALSE` also sets the plot margin to zero.
+#' @param default_crs CRS the limits are specified in, passed to
+#'   [ggplot2::coord_sf()]. Defaults to the CRS of the bounding box the limits
+#'   are computed from, so the neatline is correct even when the plot CRS (set
+#'   by the first sf layer) differs from the CRS of `data`.
 #' @param default_plot_margin Defaults to `ggplot2::margin(1, 1, 1, 1)`. Ignored
 #'   if `expand = FALSE`
 #' @return List of [ggplot2::coord_sf] and [ggplot2::theme] calls.
@@ -51,7 +62,7 @@ layer_neatline <- function(
   linewidth = 0.5,
   linetype = "solid",
   bgcolor = "white",
-  expand = TRUE,
+  expand = NULL,
   hide_grid = TRUE,
   label_axes = "----",
   axis.title = NULL,
@@ -69,6 +80,7 @@ layer_neatline <- function(
   default_plot_margin = ggplot2::margin(1, 1, 1, 1),
   xlim = NULL,
   ylim = NULL,
+  default_crs = NULL,
   ...
 ) {
   xy_lims <- set_xy_lims(
@@ -83,13 +95,24 @@ layer_neatline <- function(
     ylim
   )
 
+  # Limits are read in the default CRS. When the limits are computed from data
+  # they are in the CRS of that bbox, which can differ from the CRS of the plot
+  # (set by the first sf layer), so declare it explicitly.
+  default_crs <- default_crs %||% xy_lims$crs
+
+  # coord_sf() pads the panel by 5% when expand = TRUE, so anything sized to the
+  # limits (a mask, a filtered layer) stops short of the frame. Only pad when
+  # there are no limits to respect.
+  coord_expand <- expand %||% (is.null(xy_lims$xlim) && is.null(xy_lims$ylim))
+
   list(
     # Set limits with adjustments using coord_sf
     ggplot2::coord_sf(
       xlim = xy_lims$xlim,
       ylim = xy_lims$ylim,
-      expand = expand,
+      expand = coord_expand,
       crs = crs,
+      default_crs = default_crs,
       label_axes = label_axes,
       # Suppress warning about coordinate system being replaced
       default = TRUE,
@@ -106,7 +129,7 @@ layer_neatline <- function(
       linewidth,
       linetype,
       bgcolor,
-      expand,
+      expand %||% TRUE,
       panel.border = panel.border,
       panel.background = panel.background,
       plot.background = plot.background,
@@ -138,7 +161,11 @@ set_xy_lims <- function(
   xlim = NULL,
   ylim = NULL
 ) {
+  lims_crs <- NULL
+
   if (!is.null(data)) {
+    derived_lims <- is.null(xlim) && is.null(ylim)
+
     bbox <- sfext::st_bbox_ext(
       x = data,
       dist = dist,
@@ -151,11 +178,17 @@ set_xy_lims <- function(
 
     xlim <- xlim %||% c(bbox[["xmin"]], bbox[["xmax"]])
     ylim <- ylim %||% c(bbox[["ymin"]], bbox[["ymax"]])
+
+    # Only report the CRS when both limits came from the bbox
+    if (derived_lims) {
+      lims_crs <- sf::st_crs(bbox)
+    }
   }
 
   list(
     "xlim" = xlim,
-    "ylim" = ylim
+    "ylim" = ylim,
+    "crs" = lims_crs
   )
 }
 

@@ -96,13 +96,13 @@ Default: \code{TRUE}}
 
 \item{linetype}{Line type of panel border, Default: 'solid'}
 
-\item{expand}{If \code{TRUE}, the default, adds a small expansion factor to
-the limits to ensure that data and axes don't overlap. If \code{FALSE},
-limits are taken exactly from the data or \code{xlim}/\code{ylim}.
-Giving a logical vector will separately control the expansion for the four
-directions (top, left, bottom and right). The \code{expand} argument will be
-recycled to length 4 if necessary. Alternatively, can be a named logical
-vector to control a single direction, e.g. \code{expand = c(bottom = FALSE)}.}
+\item{expand}{If \code{NULL} (the default), the panel is not padded when limits
+are set (from \code{data}, \code{dist}, \code{xlim}, or \code{ylim}) so that the frame and axes
+line up exactly with the limits, and with anything sized to them such as
+\code{\link[=layer_mask]{layer_mask()}}. The panel is padded when there are no limits. Set \code{TRUE} or
+\code{FALSE} to override. \code{coord_sf()} pads the panel by 5\% by default, which
+leaves a gap between a mask (or any layer filtered to the limits) and the
+panel border. \code{expand = FALSE} also sets the plot margin to zero.}
 
 \item{hide_grid}{If \code{TRUE}, hide grid lines. Default: \code{TRUE}}
 
