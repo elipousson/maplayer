@@ -187,3 +187,29 @@ test_that("geom_sf_view() defaults to the exported ggproto objects", {
   layer <- geom_sf_view()[[1]]
   expect_identical(layer$stat, StatSfView)
 })
+
+test_that("geom_sf_view() makes the saved vector file much smaller", {
+  skip_if_not_installed("svglite")
+
+  svg_size <- function(plot) {
+    path <- withr::local_tempfile(fileext = ".svg")
+    suppressMessages(ggplot2::ggsave(path, plot, width = 5, height = 4, device = svglite::svglite))
+    file.size(path)
+  }
+
+  view <- nc_3857[c(10, 11), ]
+
+  unfiltered <- svg_size(
+    ggplot2::ggplot(nc_3857) +
+      ggplot2::geom_sf() +
+      layer_neatline(data = view, dist = 20000)
+  )
+  filtered <- svg_size(
+    ggplot2::ggplot(nc_3857) +
+      geom_sf_view() +
+      layer_neatline(data = view, dist = 20000)
+  )
+
+  # the plot looks the same; only the features in view are written to the file
+  expect_lt(filtered, unfiltered / 4)
+})

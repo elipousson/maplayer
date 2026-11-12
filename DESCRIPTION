@@ -52,6 +52,7 @@ Suggests:
     roxygen2,
     rsvg,
     smoothr,
+    svglite,
     testthat (>= 3.0.0),
     tibble,
     vdiffr,
