@@ -199,6 +199,7 @@ ggplot() +
 Other layer:
 \code{\link[=layer_frame]{layer_frame()}},
 \code{\link[=layer_location_data]{layer_location_data()}},
-\code{\link[=layer_scaled]{layer_scaled()}}
+\code{\link[=layer_scaled]{layer_scaled()}},
+\code{\link[=location_data]{location_data()}}
 }
 \concept{layer}

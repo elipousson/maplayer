@@ -99,48 +99,30 @@ layer_location_data <- function(
   fileext <- fileext %||% filetype
 
   if (!is_fn(data)) {
-    if (!is.null(data)) {
-      data <-
-        getdata::get_location_data(
-          location = location,
-          dist = dist,
-          diag_ratio = diag_ratio,
-          unit = unit,
-          asp = asp,
-          data = data,
-          package = package,
-          pkg = pkg,
-          fileext = fileext,
-          fn = fn,
-          crop = crop,
-          trim = trim,
-          from_crs = from_crs,
-          crs = crs,
-          class = "sf"
-        )
+    location_args <- list(
+      location = location,
+      dist = dist,
+      diag_ratio = diag_ratio,
+      unit = unit,
+      asp = asp,
+      package = package,
+      pkg = pkg,
+      fileext = fileext,
+      fn = fn,
+      crop = crop,
+      trim = trim,
+      from_crs = from_crs,
+      crs = crs
+    )
 
-      data <- with_smooth(data, smooth_params)
+    if (!is.null(data)) {
+      data <- with_smooth(
+        rlang::exec(location_data, data = data, !!!location_args),
+        smooth_params
+      )
     } else {
-      data <-
-        function(x) {
-          getdata::get_location_data(
-            location = location,
-            dist = dist,
-            diag_ratio = diag_ratio,
-            unit = unit,
-            asp = asp,
-            data = x,
-            package = package,
-            pkg = pkg,
-            fileext = fileext,
-            fn = fn,
-            crop = crop,
-            trim = trim,
-            from_crs = from_crs,
-            crs = crs,
-            class = "sf"
-          )
-        }
+      # Inherit the data of the plot; the location is applied when it is built
+      data <- rlang::exec(in_location, !!!location_args)
     }
   }
 

@@ -167,6 +167,7 @@ layer_fn can be a purrr-style lamba function (converted with
 Other layer:
 \code{\link[=layer_frame]{layer_frame()}},
 \code{\link[=layer_neatline]{layer_neatline()}},
-\code{\link[=layer_scaled]{layer_scaled()}}
+\code{\link[=layer_scaled]{layer_scaled()}},
+\code{\link[=location_data]{location_data()}}
 }
 \concept{layer}
