@@ -56,11 +56,13 @@
 #'   default), keep whole features that intersect it so polygons bleed off the
 #'   edge of the frame instead of ending in a cropped edge line. This default
 #'   was `TRUE` before maplayer 0.2.0.
-#' @param package Name of a package with a dataset to use as `data` when `data`
-#'   is a dataset name. Defaults to the `maplayer.data_package` option.
+#' @param pkg Name of a package with a dataset to use as `data` when `data` is a
+#'   dataset name. Defaults to the `maplayer.data_package` option. The name
+#'   matches the `pkg` argument of `pak::pak()` and
+#'   [getdata::get_location_data()].
 #' @param fileext File extension used when `data` is a file or dataset name;
 #'   defaults to the `maplayer.data_fileext` option ("gpkg").
-#' @param pkg,filetype Deprecated. Use `package` and `fileext` instead.
+#' @param package,filetype Deprecated. Use `pkg` and `fileext` instead.
 #' @param label_col Column name or id for a column with the text or labels to
 #'   pass to any text geom.
 #' @param smooth_params Optional. Logical or a list of parameters passed to
@@ -89,8 +91,8 @@ layer_location_data <- function(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  package = getOption("maplayer.data_package"),
-  pkg = deprecated(),
+  pkg = getOption("maplayer.data_package"),
+  package = deprecated(),
   fileext = getOption("maplayer.data_fileext", "gpkg"),
   filetype = deprecated(),
   fn = NULL,
@@ -114,13 +116,13 @@ layer_location_data <- function(
     fileext <- filetype
   }
 
-  if (lifecycle::is_present(pkg)) {
+  if (lifecycle::is_present(package)) {
     lifecycle::deprecate_warn(
       "0.2.0",
-      "layer_location_data(pkg)",
-      "layer_location_data(package)"
+      "layer_location_data(package)",
+      "layer_location_data(pkg)"
     )
-    package <- pkg
+    pkg <- package
   }
 
   if (!is_fn(data)) {
@@ -130,7 +132,7 @@ layer_location_data <- function(
       diag_ratio = diag_ratio,
       unit = unit,
       asp = asp,
-      package = package,
+      pkg = pkg,
       fileext = fileext,
       fn = fn,
       crop = crop,

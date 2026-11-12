@@ -27,7 +27,7 @@
 #' @param crop If `TRUE`, crop the features to the location. If `FALSE` (the
 #'   default), keep whole features that intersect it.
 #' @param ... Additional parameters passed to [getdata::get_location_data()]
-#'   (for example `package`, `fileext`, `from_crs`, or `crs`).
+#'   (for example `pkg`, `fileext`, `from_crs`, or `crs`).
 #' @inheritParams getdata::get_location_data
 #' @return `location_data()` returns a `sf` object. `in_location()` returns a
 #'   function with one argument, the data.

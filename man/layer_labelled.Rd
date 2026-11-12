@@ -71,11 +71,13 @@ to the label layer with shadow_params. Defaults to \code{FALSE}.}
 default), keep whole features that intersect it so polygons bleed off the
 edge of the frame instead of ending in a cropped edge line. This default
 was \code{TRUE} before maplayer 0.2.0.}
-    \item{\code{package}}{Name of a package with a dataset to use as \code{data} when \code{data}
-is a dataset name. Defaults to the \code{maplayer.data_package} option.}
+    \item{\code{pkg}}{Name of a package with a dataset to use as \code{data} when \code{data} is a
+dataset name. Defaults to the \code{maplayer.data_package} option. The name
+matches the \code{pkg} argument of \code{pak::pak()} and
+\code{\link[getdata:get_location_data]{getdata::get_location_data()}}.}
     \item{\code{fileext}}{File extension used when \code{data} is a file or dataset name;
 defaults to the \code{maplayer.data_fileext} option ("gpkg").}
-    \item{\code{pkg,filetype}}{Deprecated. Use \code{package} and \code{fileext} instead.}
+    \item{\code{package,filetype}}{Deprecated. Use \code{pkg} and \code{fileext} instead.}
     \item{\code{smooth_params}}{Optional. Logical or a list of parameters passed to
 \code{\link[smoothr:smooth]{smoothr::smooth()}}. If \code{TRUE}, apply \code{\link[smoothr:smooth]{smoothr::smooth()}} to location data
 using default parameters. smooth_params is ignored if data is \code{NULL}

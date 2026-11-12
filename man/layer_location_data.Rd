@@ -13,8 +13,8 @@ layer_location_data(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  package = getOption("maplayer.data_package"),
-  pkg = deprecated(),
+  pkg = getOption("maplayer.data_package"),
+  package = deprecated(),
   fileext = getOption("maplayer.data_fileext", "gpkg"),
   filetype = deprecated(),
   fn = NULL,
@@ -66,10 +66,12 @@ provided.}
 character (e.g. "1:3"). If numeric, \code{\link[sfext:get_asp]{get_asp()}} returns the same value
 without modification.}
 
-\item{package}{Name of a package with a dataset to use as \code{data} when \code{data}
-is a dataset name. Defaults to the \code{maplayer.data_package} option.}
+\item{pkg}{Name of a package with a dataset to use as \code{data} when \code{data} is a
+dataset name. Defaults to the \code{maplayer.data_package} option. The name
+matches the \code{pkg} argument of \code{pak::pak()} and
+\code{\link[getdata:get_location_data]{getdata::get_location_data()}}.}
 
-\item{pkg, filetype}{Deprecated. Use \code{package} and \code{fileext} instead.}
+\item{package, filetype}{Deprecated. Use \code{pkg} and \code{fileext} instead.}
 
 \item{fileext}{File extension used when \code{data} is a file or dataset name;
 defaults to the \code{maplayer.data_fileext} option ("gpkg").}

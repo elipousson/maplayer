@@ -66,11 +66,11 @@ test_that("layer_location_data() with inherited data matches in_location()", {
   )
 })
 
-test_that("layer_location_data() deprecates pkg and filetype", {
+test_that("layer_location_data() deprecates package and filetype", {
   withr::local_options(lifecycle_verbosity = "warning")
 
   expect_warning(
-    layer_location_data(data = nc_3857, pkg = "sf"),
+    layer_location_data(data = nc_3857, package = "sf"),
     class = "lifecycle_warning_deprecated"
   )
   expect_warning(

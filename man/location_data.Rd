@@ -62,7 +62,7 @@ default), keep whole features that intersect it.}
 returning from function.}
 
 \item{...}{Additional parameters passed to \code{\link[getdata:get_location_data]{getdata::get_location_data()}}
-(for example \code{package}, \code{fileext}, \code{from_crs}, or \code{crs}).}
+(for example \code{pkg}, \code{fileext}, \code{from_crs}, or \code{crs}).}
 }
 \value{
 \code{location_data()} returns a \code{sf} object. \code{in_location()} returns a
