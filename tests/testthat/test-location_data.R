@@ -65,3 +65,26 @@ test_that("layer_location_data() with inherited data matches in_location()", {
     nrow(ggplot2::ggplot_build(p_helper)$data[[1]])
   )
 })
+
+test_that("layer_location_data() deprecates pkg and filetype", {
+  withr::local_options(lifecycle_verbosity = "warning")
+
+  expect_warning(
+    layer_location_data(data = nc_3857, pkg = "sf"),
+    class = "lifecycle_warning_deprecated"
+  )
+  expect_warning(
+    layer_location_data(data = nc_3857, filetype = "gpkg"),
+    class = "lifecycle_warning_deprecated"
+  )
+  expect_no_warning(layer_location_data(data = nc_3857, fileext = "gpkg"))
+})
+
+test_that("layer_location_data() keeps whole features by default", {
+  loc <- nc_3857[1, ]
+  whole <- layer_location_data(data = nc_3857, location = loc, dist = 1000, crs = 3857)
+  cropped <- layer_location_data(data = nc_3857, location = loc, dist = 1000, crop = TRUE, crs = 3857)
+
+  area <- function(layer) sum(as.numeric(sf::st_area(layer[[1]]$data)))
+  expect_gt(area(whole), area(cropped))
+})

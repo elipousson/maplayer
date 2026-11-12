@@ -109,6 +109,13 @@ creating frame; defaults to \code{TRUE}.}
     \item{\code{layer_fn}}{ggplot2 geom or custom function using lambda syntax. Use for
 passing custom mapping functions to layer_location_data beyond the
 supported geom options.}
+    \item{\code{crop}}{If \code{TRUE}, crop the features to the location. If \code{FALSE} (the
+default), keep whole features that intersect it so polygons bleed off the
+edge of the frame instead of ending in a cropped edge line. This default
+was \code{TRUE} before maplayer 0.2.0.}
+    \item{\code{fileext}}{File extension used when \code{data} is a file or dataset name;
+defaults to the \code{maplayer.data_fileext} option ("gpkg").}
+    \item{\code{pkg,filetype}}{Deprecated. Use \code{package} and \code{fileext} instead.}
     \item{\code{label_col}}{Column name or id for a column with the text or labels to
 pass to any text geom.}
     \item{\code{smooth_params}}{Optional. Logical or a list of parameters passed to
@@ -120,12 +127,8 @@ using default parameters. smooth_params is ignored if data is \code{NULL}
 using default parameters. shadow_params is ignored if layer_fn is provided.}
     \item{\code{location}}{sf object. If multiple areas are provided, they are unioned
 into a single sf object using \code{\link[sf:st_union]{sf::st_union()}}}
-    \item{\code{fileext,filetype}}{File extension or type to use if passing parameters
-to \code{\link[sfext:read_sf_download]{sfext::read_sf_download()}} or \code{\link[sfext:read_sf_pkg]{sfext::read_sf_pkg()}} (required for
-extdata and cached data).}
     \item{\code{fn}}{Function to apply to data after filtering by location but before
 returning from function.}
-    \item{\code{crop}}{If \code{TRUE}, x is cropped to y using \code{\link[sf:st_crop]{sf::st_crop()}}.}
     \item{\code{trim}}{If \code{TRUE}, x is trimmed to y with \code{\link[sfext:st_trim]{st_trim()}}.}
     \item{\code{crs}}{Coordinate reference system to return.}
     \item{\code{mapping}}{Set of aesthetic mappings created by \code{\link[ggplot2:aes]{aes()}}. If specified and

@@ -52,6 +52,15 @@
 #'   supported geom options.
 #' @param unit unit to adjust location by dist or diag_ratio; defaults to
 #'   "meter"
+#' @param crop If `TRUE`, crop the features to the location. If `FALSE` (the
+#'   default), keep whole features that intersect it so polygons bleed off the
+#'   edge of the frame instead of ending in a cropped edge line. This default
+#'   was `TRUE` before maplayer 0.2.0.
+#' @param package Name of a package with a dataset to use as `data` when `data`
+#'   is a dataset name. Defaults to the `maplayer.data_package` option.
+#' @param fileext File extension used when `data` is a file or dataset name;
+#'   defaults to the `maplayer.data_fileext` option ("gpkg").
+#' @param pkg,filetype Deprecated. Use `package` and `fileext` instead.
 #' @param label_col Column name or id for a column with the text or labels to
 #'   pass to any text geom.
 #' @param smooth_params Optional. Logical or a list of parameters passed to
@@ -81,12 +90,12 @@ layer_location_data <- function(
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
   package = getOption("maplayer.data_package"),
-  pkg = getOption("maplayer.data_package"),
+  pkg = deprecated(),
   fileext = getOption("maplayer.data_fileext", "gpkg"),
-  filetype = NULL,
+  filetype = deprecated(),
   fn = NULL,
   layer_fn = NULL,
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   from_crs = getOption("maplayer.from_crs", 4326),
   crs = getOption("maplayer.crs", 3857),
@@ -96,7 +105,23 @@ layer_location_data <- function(
   basemap = FALSE,
   ...
 ) {
-  fileext <- fileext %||% filetype
+  if (lifecycle::is_present(filetype)) {
+    lifecycle::deprecate_warn(
+      "0.2.0",
+      "layer_location_data(filetype)",
+      "layer_location_data(fileext)"
+    )
+    fileext <- filetype
+  }
+
+  if (lifecycle::is_present(pkg)) {
+    lifecycle::deprecate_warn(
+      "0.2.0",
+      "layer_location_data(pkg)",
+      "layer_location_data(package)"
+    )
+    package <- pkg
+  }
 
   if (!is_fn(data)) {
     location_args <- list(
@@ -106,7 +131,6 @@ layer_location_data <- function(
       unit = unit,
       asp = asp,
       package = package,
-      pkg = pkg,
       fileext = fileext,
       fn = fn,
       crop = crop,

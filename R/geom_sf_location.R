@@ -10,6 +10,8 @@
 #' @param location A `sf`, `sfc`, or `bbox` object, or an address or location
 #'   name accepted by [getdata::get_location_data()].
 #' @inheritParams getdata::get_location_data
+#' @param crop If `TRUE`, crop the features to the location. If `FALSE` (the
+#'   default), keep whole features that intersect it.
 #' @param crs Coordinate reference system used for the adjusted location. The
 #'   default `NULL` keeps the CRS of the layer data.
 #' @param ... Other arguments passed on to [ggplot2::layer_sf()] as aesthetics
@@ -36,7 +38,7 @@ geom_sf_location <- function(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   crs = NULL,
   na.rm = FALSE,
@@ -81,7 +83,7 @@ stat_sf_location <- function(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   crs = NULL,
   na.rm = FALSE,
@@ -132,7 +134,7 @@ StatSfLocation <- ggplot2::ggproto(
     diag_ratio = NULL,
     unit = "meter",
     asp = NULL,
-    crop = TRUE,
+    crop = FALSE,
     trim = FALSE,
     crs = NULL
   ) {
@@ -176,7 +178,7 @@ compute_sf_location <- function(
   diag_ratio = NULL,
   unit = "meter",
   asp = NULL,
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   crs = NULL
 ) {

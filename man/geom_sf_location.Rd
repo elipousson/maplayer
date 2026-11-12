@@ -16,7 +16,7 @@ geom_sf_location(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   crs = NULL,
   na.rm = FALSE,
@@ -35,7 +35,7 @@ stat_sf_location(
   diag_ratio = getOption("maplayer.diag_ratio"),
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   crs = NULL,
   na.rm = FALSE,
@@ -112,7 +112,8 @@ to units matching GDAL units for x; defaults to "meter"}
 character (e.g. "1:3"). If numeric, \code{\link[sfext:get_asp]{get_asp()}} returns the same value
 without modification.}
 
-\item{crop}{If \code{TRUE}, x is cropped to y using \code{\link[sf:st_crop]{sf::st_crop()}}.}
+\item{crop}{If \code{TRUE}, crop the features to the location. If \code{FALSE} (the
+default), keep whole features that intersect it.}
 
 \item{trim}{If \code{TRUE}, x is trimmed to y with \code{\link[sfext:st_trim]{st_trim()}}.}
 

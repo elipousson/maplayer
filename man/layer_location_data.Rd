@@ -14,12 +14,12 @@ layer_location_data(
   unit = getOption("maplayer.unit", default = "meter"),
   asp = getOption("maplayer.asp"),
   package = getOption("maplayer.data_package"),
-  pkg = getOption("maplayer.data_package"),
+  pkg = deprecated(),
   fileext = getOption("maplayer.data_fileext", "gpkg"),
-  filetype = NULL,
+  filetype = deprecated(),
   fn = NULL,
   layer_fn = NULL,
-  crop = TRUE,
+  crop = FALSE,
   trim = FALSE,
   from_crs = getOption("maplayer.from_crs", 4326),
   crs = getOption("maplayer.crs", 3857),
@@ -66,11 +66,13 @@ provided.}
 character (e.g. "1:3"). If numeric, \code{\link[sfext:get_asp]{get_asp()}} returns the same value
 without modification.}
 
-\item{pkg, package}{Name of the package to search for data.}
+\item{package}{Name of a package with a dataset to use as \code{data} when \code{data}
+is a dataset name. Defaults to the \code{maplayer.data_package} option.}
 
-\item{fileext, filetype}{File extension or type to use if passing parameters
-to \code{\link[sfext:read_sf_download]{sfext::read_sf_download()}} or \code{\link[sfext:read_sf_pkg]{sfext::read_sf_pkg()}} (required for
-extdata and cached data).}
+\item{pkg, filetype}{Deprecated. Use \code{package} and \code{fileext} instead.}
+
+\item{fileext}{File extension used when \code{data} is a file or dataset name;
+defaults to the \code{maplayer.data_fileext} option ("gpkg").}
 
 \item{fn}{Function to apply to data after filtering by location but before
 returning from function.}
@@ -79,7 +81,10 @@ returning from function.}
 passing custom mapping functions to layer_location_data beyond the
 supported geom options.}
 
-\item{crop}{If \code{TRUE}, x is cropped to y using \code{\link[sf:st_crop]{sf::st_crop()}}.}
+\item{crop}{If \code{TRUE}, crop the features to the location. If \code{FALSE} (the
+default), keep whole features that intersect it so polygons bleed off the
+edge of the frame instead of ending in a cropped edge line. This default
+was \code{TRUE} before maplayer 0.2.0.}
 
 \item{trim}{If \code{TRUE}, x is trimmed to y with \code{\link[sfext:st_trim]{st_trim()}}.}
 

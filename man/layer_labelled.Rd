@@ -67,6 +67,15 @@ to the label layer with shadow_params. Defaults to \code{FALSE}.}
 \item{...}{
   Arguments passed on to \code{\link{layer_location_data}}
   \describe{
+    \item{\code{crop}}{If \code{TRUE}, crop the features to the location. If \code{FALSE} (the
+default), keep whole features that intersect it so polygons bleed off the
+edge of the frame instead of ending in a cropped edge line. This default
+was \code{TRUE} before maplayer 0.2.0.}
+    \item{\code{package}}{Name of a package with a dataset to use as \code{data} when \code{data}
+is a dataset name. Defaults to the \code{maplayer.data_package} option.}
+    \item{\code{fileext}}{File extension used when \code{data} is a file or dataset name;
+defaults to the \code{maplayer.data_fileext} option ("gpkg").}
+    \item{\code{pkg,filetype}}{Deprecated. Use \code{package} and \code{fileext} instead.}
     \item{\code{smooth_params}}{Optional. Logical or a list of parameters passed to
 \code{\link[smoothr:smooth]{smoothr::smooth()}}. If \code{TRUE}, apply \code{\link[smoothr:smooth]{smoothr::smooth()}} to location data
 using default parameters. smooth_params is ignored if data is \code{NULL}
@@ -74,11 +83,6 @@ using default parameters. smooth_params is ignored if data is \code{NULL}
     \item{\code{asp}}{Aspect ratio of width to height as a numeric value (e.g. 0.33) or
 character (e.g. "1:3"). If numeric, \code{\link[sfext:get_asp]{get_asp()}} returns the same value
 without modification.}
-    \item{\code{pkg,package}}{Name of the package to search for data.}
-    \item{\code{fileext,filetype}}{File extension or type to use if passing parameters
-to \code{\link[sfext:read_sf_download]{sfext::read_sf_download()}} or \code{\link[sfext:read_sf_pkg]{sfext::read_sf_pkg()}} (required for
-extdata and cached data).}
-    \item{\code{crop}}{If \code{TRUE}, x is cropped to y using \code{\link[sf:st_crop]{sf::st_crop()}}.}
     \item{\code{trim}}{If \code{TRUE}, x is trimmed to y with \code{\link[sfext:st_trim]{st_trim()}}.}
     \item{\code{crs}}{Coordinate reference system to return.}
     \item{\code{basemap}}{Either a logical vector or ggplot object.
