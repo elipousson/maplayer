@@ -17,7 +17,7 @@ layer_mask(
   alpha = 0.5,
   mask = NULL,
   neatline = FALSE,
-  expand = TRUE,
+  expand = NULL,
   ...
 )
 
@@ -67,13 +67,13 @@ additional parameters passed to ... If logical and \code{FALSE}, return x as is.
 \item If object from \code{\link[=layer_neatline]{layer_neatline()}}, add it as is.
 }}
 
-\item{expand}{If \code{TRUE}, the default, adds a small expansion factor to
-the limits to ensure that data and axes don't overlap. If \code{FALSE},
-limits are taken exactly from the data or \code{xlim}/\code{ylim}.
-Giving a logical vector will separately control the expansion for the four
-directions (top, left, bottom and right). The \code{expand} argument will be
-recycled to length 4 if necessary. Alternatively, can be a named logical
-vector to control a single direction, e.g. \code{expand = c(bottom = FALSE)}.}
+\item{expand}{If \code{NULL} (the default), the panel is not padded when limits
+are set (from \code{data}, \code{dist}, \code{xlim}, or \code{ylim}) so that the frame and axes
+line up exactly with the limits, and with anything sized to them such as
+\code{\link[=layer_mask]{layer_mask()}}. The panel is padded when there are no limits. Set \code{TRUE} or
+\code{FALSE} to override. \code{coord_sf()} pads the panel by 5\% by default, which
+leaves a gap between a mask (or any layer filtered to the limits) and the
+panel border. \code{expand = FALSE} also sets the plot margin to zero.}
 
 \item{...}{Additional parameters to pass to \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}}}
 
@@ -82,8 +82,12 @@ vector to control a single direction, e.g. \code{expand = c(bottom = FALSE)}.}
 \code{\link[osmdata:getbb]{osmdata::getbb()}}). See \code{\link[sfext:as_bbox]{as_bbox()}} for more details.}
 }
 \value{
-\code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}} function.
+A \code{\link[ggplot2:geom_sf]{ggplot2::geom_sf()}} style layer built with \code{\link[=geom_sf_mask]{geom_sf_mask()}}
+(plus a neatline if requested).
 }
 \description{
 Returns a mask for an area or areas as a simple feature object. \code{neatline = TRUE} only works for this layer if data is passed directly; not inherited.
+}
+\seealso{
+\code{\link[=geom_sf_mask]{geom_sf_mask()}}
 }

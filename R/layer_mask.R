@@ -16,7 +16,9 @@
 #'   provided. defaults to `NULL`
 #' @inheritParams layer_neatline
 #' @param ... Additional parameters to pass to [ggplot2::geom_sf()]
-#' @return  [ggplot2::geom_sf()] function.
+#' @return  A [ggplot2::geom_sf()] style layer built with [geom_sf_mask()]
+#'   (plus a neatline if requested).
+#' @seealso [geom_sf_mask()]
 #' @export
 #' @importFrom sf st_transform st_difference st_union
 #' @importFrom sfext as_sf st_transform_ext st_erase
@@ -32,29 +34,41 @@ layer_mask <- function(
   alpha = 0.5,
   mask = NULL,
   neatline = FALSE,
-  expand = TRUE,
+  expand = NULL,
   ...
 ) {
-  mask_layer <- ggplot2::layer_sf(
-    geom = ggplot2::GeomSf,
-    stat = "sf",
-    data = make_mask_data(
-      data,
+  if (is.null(data) || is_sf(data, ext = TRUE)) {
+    mask_layer <- geom_sf_mask(
+      data = if (!is.null(data)) sfext::as_sf(data),
+      mask = mask,
       dist = dist,
       diag_ratio = diag_ratio,
       unit = unit,
       asp = asp,
       crs = crs,
-      mask = mask
-    ),
-    position = "identity",
-    params = list(
       fill = fill,
       color = color,
       alpha = alpha,
       ...
+    )[[1]]
+  } else {
+    # Non-spatial data (e.g. NA) draws the full mask area without erasing
+    mask_layer <- ggplot2::layer_sf(
+      geom = GeomSfMask,
+      stat = "sf",
+      data = make_mask_data(
+        data,
+        dist = dist,
+        diag_ratio = diag_ratio,
+        unit = unit,
+        asp = asp,
+        crs = crs,
+        mask = mask
+      ),
+      position = "identity",
+      params = list(fill = fill, color = color, alpha = alpha, ...)
     )
-  )
+  }
 
   if (!neatline) {
     return(mask_layer)
@@ -83,7 +97,7 @@ set_mask_neatline <- function(
   asp = NULL,
   crs = getOption("maplayer.crs", default = 3857),
   mask = NULL,
-  expand = TRUE
+  expand = NULL
 ) {
   if (all(vapply(c(dist, diag_ratio, asp), is.null, TRUE)) && !is.null(mask)) {
     set_neatline(
