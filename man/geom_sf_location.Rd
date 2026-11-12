@@ -159,6 +159,7 @@ ggplot2::ggplot(nc) +
 \code{\link[=layer_location_data]{layer_location_data()}}
 
 Other geom:
-\code{\link[=geom_sf_mask]{geom_sf_mask()}}
+\code{\link[=geom_sf_mask]{geom_sf_mask()}},
+\code{\link[=geom_sf_view]{geom_sf_view()}}
 }
 \concept{geom}

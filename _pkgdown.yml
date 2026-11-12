@@ -6,6 +6,7 @@ reference:
   contents:
   - '`geom_sf_mask`'
   - '`geom_sf_location`'
+  - '`geom_sf_view`'
   - '`maplayer-ggproto`'
 - title: Location layers for ggplot2 maps
   contents:

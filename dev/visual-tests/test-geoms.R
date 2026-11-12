@@ -38,3 +38,26 @@ test_that("visual: geom_sf_location", {
       geom_sf_location(ggplot2::aes(fill = AREA), location = nc[1:3, ], dist = 30000, crop = FALSE)
   )
 })
+
+test_that("visual: geom_sf_view", {
+  nc_3857 <- sf::st_transform(nc, 3857)
+  expect_visual(
+    "geom-view-filter",
+    ggplot2::ggplot(nc_3857) +
+      geom_sf_view(fill = "gray80") +
+      layer_neatline(data = nc_3857[c(10, 11), ], dist = 20000)
+  )
+  expect_visual(
+    "geom-view-clip",
+    ggplot2::ggplot(nc_3857) +
+      geom_sf_view(fill = "gray80", clip = TRUE, margin = 0.05) +
+      layer_neatline(data = nc_3857[c(10, 11), ], dist = 20000)
+  )
+  expect_visual(
+    "geom-view-mask-aligned",
+    ggplot2::ggplot(nc_3857) +
+      geom_sf_view(fill = "gray80") +
+      geom_sf_mask(data = nc_3857[10, ], dist = 40000) +
+      layer_neatline(data = nc_3857[10, ], dist = 40000)
+  )
+})

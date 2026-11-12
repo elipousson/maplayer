@@ -172,6 +172,7 @@ ggplot2::ggplot(nc) +
 neatline.
 
 Other geom:
-\code{\link[=geom_sf_location]{geom_sf_location()}}
+\code{\link[=geom_sf_location]{geom_sf_location()}},
+\code{\link[=geom_sf_view]{geom_sf_view()}}
 }
 \concept{geom}
