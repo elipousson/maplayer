@@ -11,3 +11,5 @@ man-roxygen$
 ^data-raw$
 ^codecov\.yml$
 ^codemeta\.json$
+^dev$
+^TODO\.md$

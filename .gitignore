@@ -6,3 +6,7 @@
 .Rdata
 .httr-oauth
 docs
+
+# Visual test baselines and review output (local only; see dev/visual-review.R)
+dev/visual-tests/_snaps/
+dev/visual/
