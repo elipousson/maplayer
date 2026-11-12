@@ -11,7 +11,7 @@ raleigh_msa <-
 ggplot() +
   layer_frame(
     data = raleigh_msa,
-    frame = "circle",
+    style = "circle",
     fill = "lightyellow",
     inscribed = FALSE
   ) +

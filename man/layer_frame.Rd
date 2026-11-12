@@ -79,13 +79,13 @@ the input data is used as the frame.}
 \item{neatline}{If \code{TRUE}, return a list of layers that includes a
 \link{layer_neatline}}
 
-\item{expand}{If \code{TRUE}, the default, adds a small expansion factor to
-the limits to ensure that data and axes don't overlap. If \code{FALSE},
-limits are taken exactly from the data or \code{xlim}/\code{ylim}.
-Giving a logical vector will separately control the expansion for the four
-directions (top, left, bottom and right). The \code{expand} argument will be
-recycled to length 4 if necessary. Alternatively, can be a named logical
-vector to control a single direction, e.g. \code{expand = c(bottom = FALSE)}.}
+\item{expand}{If \code{NULL} (the default), the panel is not padded when limits
+are set (from \code{data}, \code{dist}, \code{xlim}, or \code{ylim}) so that the frame and axes
+line up exactly with the limits, and with anything sized to them such as
+\code{\link[=layer_mask]{layer_mask()}}. The panel is padded when there are no limits. Set \code{TRUE} or
+\code{FALSE} to override. \code{coord_sf()} pads the panel by 5\% by default, which
+leaves a gap between a mask (or any layer filtered to the limits) and the
+panel border. \code{expand = FALSE} also sets the plot margin to zero.}
 
 \item{basemap}{Either a logical vector or ggplot object.
 
@@ -119,9 +119,9 @@ using default parameters. smooth_params is ignored if data is \code{NULL}
 \code{\link[ggfx:with_shadow]{ggfx::with_shadow()}}. If \code{TRUE}, apply \code{\link[ggfx:with_shadow]{ggfx::with_shadow()}} to the layer
 using default parameters. shadow_params is ignored if layer_fn is provided.}
     \item{\code{location}}{sf object. If multiple areas are provided, they are unioned
-into a single sf object using \code{\link[sf:geos_combine]{sf::st_union()}}}
+into a single sf object using \code{\link[sf:st_union]{sf::st_union()}}}
     \item{\code{fileext,filetype}}{File extension or type to use if passing parameters
-to \code{\link[sfext:read_sf_ext]{sfext::read_sf_download()}} or \code{\link[sfext:read_sf_ext]{sfext::read_sf_pkg()}} (required for
+to \code{\link[sfext:read_sf_download]{sfext::read_sf_download()}} or \code{\link[sfext:read_sf_pkg]{sfext::read_sf_pkg()}} (required for
 extdata and cached data).}
     \item{\code{fn}}{Function to apply to data after filtering by location but before
 returning from function.}
@@ -175,7 +175,7 @@ raleigh_msa <-
 ggplot() +
   layer_frame(
     data = raleigh_msa,
-    frame = "circle",
+    style = "circle",
     fill = "lightyellow",
     inscribed = FALSE
   ) +
