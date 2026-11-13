@@ -3,14 +3,14 @@
 ## Handoff notes (start here in a new session)
 
 ### State
-- Branch `modernize-ggproto` (12 commits ahead of `main`; `main` already has the
+- Branch `modernize-ggproto` (14 commits ahead of `main`; `main` already has the
   six 0.2.0 bug-fix/release-prep commits). Not merged, not pushed. Version is
   0.2.0 in `DESCRIPTION`; `NEWS.md` is current through the last commit.
 - Last verified: `devtools::test()` 274 pass; `devtools::check(args =
   "--no-manual")` 0 errors, 0 warnings, 0 notes; visual review shows no changes
   except the two Mapbox cases, which drift with Mapbox tiles.
-- Uncommitted and not mine: `DESCRIPTION` has `rlang (>= 1.1.0)` (was `rlang`).
-  Ask the maintainer, then commit it (fits with the `importFrom(rlang)` item).
+- `DESCRIPTION` now requires `rlang (>= 1.1.0)` (committed in `f592954`); the
+  working tree is clean. Fits with the `importFrom(rlang)` item.
 - The README was re-rendered and committed with `git commit --no-verify`
   (the pre-commit hook insists `README.Rmd` and `README.md` are both staged).
 
