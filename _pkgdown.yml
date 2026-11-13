@@ -48,6 +48,7 @@ reference:
 - title: Reference data for layer functions
   contents:
   - '`map_icons`'
-- title: Reexports from ggplot2
+- title: Package options and reexports
   contents:
+  - '`maplayer-options`'
   - '`reexports`'
