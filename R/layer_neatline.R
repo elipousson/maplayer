@@ -83,39 +83,21 @@ layer_neatline <- function(
   default_crs = NULL,
   ...
 ) {
-  xy_lims <- set_xy_lims(
-    data,
-    dist,
-    diag_ratio,
-    unit,
-    asp,
-    crs,
-    nudge,
-    xlim,
-    ylim
-  )
-
-  # Limits are read in the default CRS. When the limits are computed from data
-  # they are in the CRS of that bbox, which can differ from the CRS of the plot
-  # (set by the first sf layer), so declare it explicitly.
-  default_crs <- default_crs %||% xy_lims$crs
-
-  # coord_sf() pads the panel by 5% when expand = TRUE, so anything sized to the
-  # limits (a mask, a filtered layer) stops short of the frame. Only pad when
-  # there are no limits to respect.
-  coord_expand <- expand %||% (is.null(xy_lims$xlim) && is.null(xy_lims$ylim))
-
   list(
-    # Set limits with adjustments using coord_sf
-    ggplot2::coord_sf(
-      xlim = xy_lims$xlim,
-      ylim = xy_lims$ylim,
-      expand = coord_expand,
+    # View (limits, CRS, bbox) computed once and carried by the coord
+    coord_sf_view(
+      data = data,
+      dist = dist,
+      diag_ratio = diag_ratio,
+      unit = unit,
+      asp = asp,
       crs = crs,
+      nudge = nudge,
+      xlim = xlim,
+      ylim = ylim,
+      expand = expand,
       default_crs = default_crs,
       label_axes = label_axes,
-      # Suppress warning about coordinate system being replaced
-      default = TRUE,
       ...
     ),
     theme_grid(

@@ -122,10 +122,10 @@ StatSfView <- ggplot2::ggproto(
   },
   # The coord (and its limits) is only available at the layer level
   compute_layer = function(self, data, params, layout) {
-    coord <- layout$coord
-    params$view_xlim <- coord$limits$x
-    params$view_ylim <- coord$limits$y
-    params$view_crs <- coord$default_crs
+    view <- get_coord_view(layout$coord)
+    params$view_xlim <- view$xlim
+    params$view_ylim <- view$ylim
+    params$view_crs <- view$crs
 
     ggplot2::ggproto_parent(ggplot2::StatSf, self)$compute_layer(
       data,
@@ -183,10 +183,10 @@ StatSfViewCoordinates <- ggplot2::ggproto(
     params
   },
   compute_layer = function(self, data, params, layout) {
-    coord <- layout$coord
-    params$view_xlim <- coord$limits$x
-    params$view_ylim <- coord$limits$y
-    params$view_crs <- coord$default_crs
+    view <- get_coord_view(layout$coord)
+    params$view_xlim <- view$xlim
+    params$view_ylim <- view$ylim
+    params$view_crs <- view$crs
 
     ggplot2::ggproto_parent(ggplot2::StatSfCoordinates, self)$compute_layer(
       data,
@@ -329,11 +329,13 @@ densified_bbox_polygon <- function(bbox, n = 20) {
   x <- seq(bbox[["xmin"]], bbox[["xmax"]], length.out = n)
   y <- seq(bbox[["ymin"]], bbox[["ymax"]], length.out = n)
 
+  # Each edge omits its last point (the first point of the next edge) so there
+  # are no duplicate vertices, which s2 rejects for lon/lat data
   ring <- rbind(
-    cbind(x, bbox[["ymin"]]),
-    cbind(bbox[["xmax"]], y),
-    cbind(rev(x), bbox[["ymax"]]),
-    cbind(bbox[["xmin"]], rev(y))
+    cbind(x[-n], bbox[["ymin"]]),
+    cbind(bbox[["xmax"]], y[-n]),
+    cbind(rev(x)[-n], bbox[["ymax"]]),
+    cbind(bbox[["xmin"]], rev(y)[-n])
   )
   ring <- rbind(ring, ring[1, , drop = FALSE])
 

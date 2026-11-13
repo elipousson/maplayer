@@ -43,7 +43,8 @@
 - Commits end with the `Co-Authored-By` line the harness specifies.
 
 ### Next work, in suggested order
-1. **`CoordSfView` (prototype first).** The maintainer wants `layer_neatline()`
+1. **`CoordSfView`: (a) done, (b) partly.** `coord_sf_view()` (`R/coord_sf_view.R`) holds the view as `coord$view`; `layer_neatline()` returns it; stats read it via `get_coord_view()`. Visual review shows no changes. Still open for (b): make `layer_location_data()`/`location_data()` take the view (e.g. `coord$view$bbox` as `location`) so the neatline/data distance mismatch (Known bugs) goes away. Original notes:
+    The maintainer wants `layer_neatline()`
    internals improved by a new Coord, even without the theme parts. Today it
    returns `coord_sf(xlim, ylim, expand, default_crs)` plus theme pieces.
    Goals: (a) hold limits, CRS and padding as one object the stats read, instead
