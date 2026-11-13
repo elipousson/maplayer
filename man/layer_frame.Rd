@@ -168,6 +168,8 @@ to the frame simple feature object created by \code{\link[=make_frame]{make_fram
 original input data).
 }
 \examples{
+library(ggplot2)
+
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 
 raleigh_msa <-

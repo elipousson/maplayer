@@ -153,6 +153,8 @@ If make is \code{TRUE}, groupname_col, group_meta, crs, and fn is all passed on 
 \link{make_markers}.
 }
 \examples{
+library(ggplot2)
+
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 nc <- sf::st_transform(nc, 3857)
 

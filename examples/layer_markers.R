@@ -1,3 +1,5 @@
+library(ggplot2)
+
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 nc <- sf::st_transform(nc, 3857)
 

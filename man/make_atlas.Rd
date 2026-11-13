@@ -123,6 +123,8 @@ similar to \code{\link[papersize:make_contact_sheets]{papersize::make_contact_sh
 DETAILS
 }
 \examples{
+library(ggplot2)
+
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 
 plots <- lapply(

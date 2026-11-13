@@ -257,6 +257,8 @@ tables.
 \code{\link[=layer_location_data]{layer_location_data()}} with the same location.
 }
 \examples{
+library(ggplot2)
+
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 
 make_location_map(

@@ -97,10 +97,10 @@ may be too complex and may be changed in the future.
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))
 data <- sf::st_sample(nc, 75)
 
-ggplot() +
+ggplot2::ggplot() +
   layer_count(data = data, location = nc)
 
-ggplot() +
+ggplot2::ggplot() +
   layer_count(data = data, y = nc, .id = "FIPS")
 
 }

@@ -1,3 +1,5 @@
+library(ggplot2)
+
 # data can be a file path or url passed to getdata::get_location_data
 path <- system.file("shape/nc.shp", package = "sf")
 

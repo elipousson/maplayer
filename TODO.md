@@ -135,7 +135,7 @@ stat/helper design (`StatSfView`, `in_location()`, `location_data()`) lands.
 
 ### Reexports (check before deleting; users may rely on them)
 
-- [ ] `ggplot`, `aes`, `margin`, `guides`, `geom_sf`, `geom_sf_text`,
+- [x] (done in 0.2.0) `ggplot`, `aes`, `margin`, `guides`, `geom_sf`, `geom_sf_text`,
   `geom_sf_label`, `get_last_plot`: all are plain ggplot2 reexports. The
   pipeline calls them, but via its own ggplot2 attach. Consider dropping the
   reexports and keeping only `ggsave_ext`, `map_ggsave_ext`, `ggsave_social`

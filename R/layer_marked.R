@@ -57,7 +57,7 @@
 #' \dontrun{
 #' if (interactive()) {
 #'   # Mark the 12th Council District on a Baltimore neighborhood basemap
-#'   ggplot::ggplot() +
+#'   ggplot2::ggplot() +
 #'     layer_location_data(
 #'       data = "neighborhoods",
 #'       package = "mapbaltimore"
