@@ -21,12 +21,12 @@ make_mapbox_map(
   access_token = NULL,
   neatline = NULL,
   color = "black",
-  bgcolor = "white",
-  linewidth = 0.5,
-  linetype = "solid",
+  bgcolor = deprecated(),
+  linewidth = deprecated(),
+  linetype = deprecated(),
   expand = TRUE,
-  hide_grid = TRUE,
-  label_axes = "----",
+  hide_grid = deprecated(),
+  label_axes = deprecated(),
   width = NULL,
   height = NULL,
   units = NULL,
@@ -89,12 +89,9 @@ Default: \code{TRUE}}
 
 \item{color}{Color of panel border, Default: 'black'}
 
-\item{bgcolor}{Fill color of panel background; defaults to "white". If
-"none", panel background is set to \code{\link[ggplot2:element_blank]{ggplot2::element_blank()}}}
-
-\item{linewidth}{Line width of panel border, Default: 0.5}
-
-\item{linetype}{Line type of panel border, Default: 'solid'}
+\item{bgcolor, linewidth, linetype, hide_grid, label_axes}{Deprecated. Use
+\code{neatline = layer_neatline(...)} to style the neatline. \code{color} and
+\code{expand} are still supported.}
 
 \item{expand}{If \code{NULL} (the default), the panel is not padded when limits
 are set (from \code{data}, \code{dist}, \code{xlim}, or \code{ylim}) so that the frame and axes
@@ -103,11 +100,6 @@ line up exactly with the limits, and with anything sized to them such as
 \code{FALSE} to override. \code{coord_sf()} pads the panel by 5\% by default, which
 leaves a gap between a mask (or any layer filtered to the limits) and the
 panel border. \code{expand = FALSE} also sets the plot margin to zero.}
-
-\item{hide_grid}{If \code{TRUE}, hide grid lines. Default: \code{TRUE}}
-
-\item{label_axes}{A description of which axes to label passed to
-\code{\link[ggplot2:coord_sf]{ggplot2::coord_sf()}}; defaults to '----' which hides all axes labels.}
 
 \item{width, height}{Page width and height. Both are required, if asp is
 \code{NULL}. Default to \code{NULL}.}

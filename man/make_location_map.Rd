@@ -250,6 +250,11 @@ Using \code{\link[=make_image_map]{make_image_map()}}:
 \code{\link[=make_image_map]{make_image_map()}} wraps \code{\link[sfext:read_sf_exif]{sfext::read_sf_exif()}} and \code{\link[=make_location_map]{make_location_map()}}.
 It is designed for making simple maps of photos in combination with reference
 tables.
+
+\code{make_layer_map()} only stacks layers and does not pass \code{data}, \code{dist}, or
+\code{unit} between them. To keep layers consistent, set the view once with
+\code{\link[=layer_neatline]{layer_neatline()}} (as \code{neatline}) and use \code{\link[=geom_sf_view]{geom_sf_view()}} or
+\code{\link[=layer_location_data]{layer_location_data()}} with the same location.
 }
 \examples{
 nc <- sf::read_sf(system.file("shape/nc.shp", package = "sf"))

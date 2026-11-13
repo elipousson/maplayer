@@ -10,6 +10,9 @@
 #'   used in place of `data`.
 #' @inheritParams layer_neatline
 #' @inheritParams papersize::make_page_size
+#' @param bgcolor,linewidth,linetype,hide_grid,label_axes Deprecated. Use
+#'   `neatline = layer_neatline(...)` to style the neatline. `color` and
+#'   `expand` are still supported.
 #' @inheritDotParams make_layer_map
 #' @export
 make_mapbox_map <- function(
@@ -29,12 +32,12 @@ make_mapbox_map <- function(
   access_token = NULL,
   neatline = NULL,
   color = "black",
-  bgcolor = "white",
-  linewidth = 0.5,
-  linetype = "solid",
+  bgcolor = deprecated(),
+  linewidth = deprecated(),
+  linetype = deprecated(),
   expand = TRUE,
-  hide_grid = TRUE,
-  label_axes = "----",
+  hide_grid = deprecated(),
+  label_axes = deprecated(),
   width = NULL,
   height = NULL,
   units = NULL,
@@ -42,6 +45,19 @@ make_mapbox_map <- function(
   location = NULL,
   ...
 ) {
+  neatline_style <- list(color = color, expand = expand)
+  for (arg in c("bgcolor", "linewidth", "linetype", "hide_grid", "label_axes")) {
+    value <- get(arg)
+    if (lifecycle::is_present(value)) {
+      lifecycle::deprecate_warn(
+        "0.2.0",
+        paste0("make_mapbox_map(", arg, ")"),
+        details = "Use `neatline = layer_neatline(...)` instead."
+      )
+      neatline_style[[arg]] <- value
+    }
+  }
+
   if (!is.null(location) && is.null(data)) {
     data <- location
   }
@@ -76,20 +92,15 @@ make_mapbox_map <- function(
       access_token = access_token
     ),
     neatline = neatline %||%
-      layer_neatline(
+      rlang::exec(
+        layer_neatline,
         data = data,
         dist = dist,
         diag_ratio = diag_ratio,
         unit = unit,
         asp = asp %||% page[["asp"]],
-        color = color,
-        bgcolor = bgcolor,
-        linewidth = linewidth,
-        linetype = linetype,
-        expand = expand,
-        hide_grid = hide_grid,
-        label_axes = label_axes,
-        crs = 3857
+        crs = 3857,
+        !!!neatline_style
       ),
     ...
   )

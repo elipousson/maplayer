@@ -290,6 +290,11 @@ make_image_map <- function(
 #'   supplied.
 #' @inheritParams set_basemap
 #' @inheritParams set_neatline
+#' @details
+#' `make_layer_map()` only stacks layers and does not pass `data`, `dist`, or
+#' `unit` between them. To keep layers consistent, set the view once with
+#' [layer_neatline()] (as `neatline`) and use [geom_sf_view()] or
+#' [layer_location_data()] with the same location.
 #' @export
 make_layer_map <- function(
   bg_layer = NULL,
