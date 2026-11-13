@@ -76,6 +76,14 @@ stat/helper design (`StatSfView`, `in_location()`, `location_data()`) lands.
   layers read the view from one coord/neatline call, these shrink to a few lines
   of `ggplot() + layers + layer_neatline()`. Supersede, keep as thin wrappers
   until the new path is proven.
+- [ ] Consider (later): have `layer_mapbox()` read its area from the neatline's
+  coord limits when `data` is `NULL`, so `make_mapbox_map()` computes the area
+  once instead of passing `data`, `dist`, `diag_ratio`, `unit` and `asp` to both
+  `layer_mapbox()` and `layer_neatline()`. Checked: it would not change the map
+  (both call `st_bbox_ext(crs = 3857)` with the same arguments, max difference
+  0), so this is only a cleanup that removes the chance of the two drifting
+  apart. Changes how `layer_mapbox()` gets its area; test against the two
+  Mapbox visual cases.
 - [ ] `layer_location_data()` args `package`/`pkg` and `fileext`/`filetype`
   (duplicate spellings of the same arg), `layer_fn`, `trim`, `smooth_params`,
   `shadow_params`, `basemap`, `label_col`. The `fn =` hook is used in the
