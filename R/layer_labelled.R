@@ -8,6 +8,11 @@
 #' data; not a subset of the data based on location. For this function, dist and
 #' unit are both used by [sfext::st_clip()] (not by [layer_location_data()])
 #'
+#' For the "text", "sf_text", "label" and "sf_label" geoms, labels are only
+#' drawn for features within the view of the plot (the limits of the coord, e.g.
+#' set by [layer_neatline()]), using [StatSfViewCoordinates]. Pass `stat` to use
+#' a different stat.
+#'
 #' The function also overrides the label aesthetics to hide the colored letters
 #' that would otherwise appear when using a theme legend.
 #'
@@ -105,17 +110,28 @@ layer_labelled <- function(
     geom <- NULL
   }
 
-  label_layer <-
-    layer_location_data(
-      data = data,
-      location = location,
-      fn = clip_fn,
-      mapping = aes_label(mapping, data = data, label_col = label_col),
-      geom = geom,
-      layer_fn = layer_fn,
-      label_col = label_col,
-      ...
-    )
+  dots <- rlang::list2(...)
+
+  # Draw labels only for features in view (see StatSfViewCoordinates)
+  if (
+    is.character(geom) &&
+      geom %in% c("text", "sf_text", "label", "sf_label") &&
+      !rlang::has_name(dots, "stat")
+  ) {
+    dots$stat <- StatSfViewCoordinates
+  }
+
+  label_layer <- rlang::exec(
+    layer_location_data,
+    data = data,
+    location = location,
+    fn = clip_fn,
+    mapping = aes_label(mapping, data = data, label_col = label_col),
+    geom = geom,
+    layer_fn = layer_fn,
+    label_col = label_col,
+    !!!dots
+  )
 
   if (drop_shadow) {
     label_layer <- with_shadow(label_layer, shadow_params)

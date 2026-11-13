@@ -108,6 +108,11 @@ Note: Unlike in some getdata package functions, fn is applied to all of the
 data; not a subset of the data based on location. For this function, dist and
 unit are both used by \code{\link[sfext:st_clip]{sfext::st_clip()}} (not by \code{\link[=layer_location_data]{layer_location_data()}})
 
+For the "text", "sf_text", "label" and "sf_label" geoms, labels are only
+drawn for features within the view of the plot (the limits of the coord, e.g.
+set by \code{\link[=layer_neatline]{layer_neatline()}}), using \link{StatSfViewCoordinates}. Pass \code{stat} to use
+a different stat.
+
 The function also overrides the label aesthetics to hide the colored letters
 that would otherwise appear when using a theme legend.
 }

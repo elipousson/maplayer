@@ -6,6 +6,7 @@
 \alias{StatSfMask}
 \alias{GeomSfMask}
 \alias{StatSfView}
+\alias{StatSfViewCoordinates}
 \title{ggproto classes for sf masks}
 \description{
 ggproto classes for sf masks

@@ -114,6 +114,8 @@ StatSfView <- ggplot2::ggproto(
   "StatSfView",
   ggplot2::StatSf,
   setup_params = function(data, params) {
+    params$margin <- params$margin %||% 0.05
+    params$clip <- params$clip %||% FALSE
     check_view(params$view)
     check_view_margin(params$margin)
     params
@@ -162,6 +164,68 @@ StatSfView <- ggplot2::ggproto(
       view_data,
       scales,
       coord
+    )
+  }
+)
+
+#' @rdname maplayer-ggproto
+#' @format NULL
+#' @usage NULL
+#' @export
+StatSfViewCoordinates <- ggplot2::ggproto(
+  "StatSfViewCoordinates",
+  ggplot2::StatSfCoordinates,
+  setup_params = function(data, params) {
+    params$margin <- params$margin %||% 0.05
+    params$clip <- params$clip %||% FALSE
+    check_view(params$view)
+    check_view_margin(params$margin)
+    params
+  },
+  compute_layer = function(self, data, params, layout) {
+    coord <- layout$coord
+    params$view_xlim <- coord$limits$x
+    params$view_ylim <- coord$limits$y
+    params$view_crs <- coord$default_crs
+
+    ggplot2::ggproto_parent(ggplot2::StatSfCoordinates, self)$compute_layer(
+      data,
+      params,
+      layout
+    )
+  },
+  compute_panel = function(
+    self,
+    data,
+    scales,
+    coord,
+    fun.geometry = NULL,
+    view = NULL,
+    margin = 0.05,
+    clip = FALSE,
+    view_xlim = NULL,
+    view_ylim = NULL,
+    view_crs = NULL
+  ) {
+    view_data <- compute_sf_view(
+      data,
+      view = view,
+      xlim = view_xlim,
+      ylim = view_ylim,
+      crs = view_crs,
+      margin = margin,
+      clip = clip
+    )
+
+    if (nrow(view_data) == 0) {
+      return(data.frame())
+    }
+
+    ggplot2::ggproto_parent(ggplot2::StatSfCoordinates, self)$compute_panel(
+      view_data,
+      scales,
+      coord,
+      fun.geometry = fun.geometry
     )
   }
 )

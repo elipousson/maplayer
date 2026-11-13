@@ -213,3 +213,31 @@ test_that("geom_sf_view() makes the saved vector file much smaller", {
   # the plot looks the same; only the features in view are written to the file
   expect_lt(filtered, unfiltered / 4)
 })
+
+test_that("StatSfViewCoordinates only labels features in view", {
+  nc <- sf::st_transform(sf::read_sf(system.file("shape/nc.shp", package = "sf")), 3857)
+
+  n_labels <- function(plot, i = 2) nrow(ggplot2::ggplot_build(plot)$data[[i]])
+
+  base <- ggplot2::ggplot(nc) + ggplot2::geom_sf()
+  with_view <- base +
+    ggplot2::geom_sf_text(ggplot2::aes(label = NAME), stat = StatSfViewCoordinates) +
+    layer_neatline(data = nc[1, ], dist = 20000)
+  without_view <- base +
+    ggplot2::geom_sf_text(ggplot2::aes(label = NAME), stat = StatSfViewCoordinates)
+
+  expect_lt(n_labels(with_view), nrow(nc))
+  expect_gt(n_labels(with_view), 0)
+  expect_equal(n_labels(without_view), nrow(nc))
+})
+
+test_that("layer_labelled() only labels features in view", {
+  nc <- sf::st_transform(sf::read_sf(system.file("shape/nc.shp", package = "sf")), 3857)
+
+  plot <- ggplot2::ggplot(nc) +
+    ggplot2::geom_sf() +
+    layer_labelled(data = nc, label_col = "NAME") +
+    layer_neatline(data = nc[1, ], dist = 20000)
+
+  expect_lt(nrow(ggplot2::ggplot_build(plot)$data[[2]]), nrow(nc))
+})

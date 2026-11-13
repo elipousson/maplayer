@@ -188,6 +188,13 @@ test_that("visual: labels and repel", {
       ggplot2::geom_sf() +
       layer_labelled(data = nc_3857[1:10, ], label_col = "NAME", geom = "label", size = 2)
   )
+  expect_visual(
+    "labelled-in-view",
+    ggplot2::ggplot(nc_3857) +
+      ggplot2::geom_sf() +
+      layer_labelled(data = nc_3857, label_col = "NAME", size = 2) +
+      layer_neatline(data = nc_3857[1, ], dist = 30000)
+  )
   skip_if_not_installed("ggrepel")
   withr::local_seed(1)
   expect_visual(
