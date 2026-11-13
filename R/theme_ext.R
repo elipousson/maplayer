@@ -280,7 +280,7 @@ theme_legend <- function(
 
 #' Get position, justification, and box justification for an ggplot2 legend
 #'
-#' @seealso [get_legend_position_inset]
+#' @seealso `get_legend_position_inset()`
 #' @param justification defaults to `NULL`.
 #' @param position defaults to `NULL`.
 #' @param inset If `TRUE`, return an inset legend position; defaults to `FALSE`.

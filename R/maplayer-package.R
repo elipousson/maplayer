@@ -2,7 +2,9 @@
 "_PACKAGE"
 
 ## usethis namespace: start
-#' @import rlang
+#' @importFrom rlang .data abort check_string global_env inject is_bare_list
+#'   is_call is_closure is_empty is_environment is_false is_list is_na is_null
+#'   is_symbol is_true is_vector list2 set_names stop_input_type :=
 #' @importFrom glue glue
 #' @importFrom glue glue_collapse
 #' @importFrom cli cli_abort cli_inform cli_warn

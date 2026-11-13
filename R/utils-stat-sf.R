@@ -42,7 +42,7 @@ sf_column_name <- function(data) {
 #' Check the `location` parameter of [stat_sf_location()]
 #'
 #' Locations are resolved before the layer is built (see
-#' [resolve_location()]); the stat only accepts spatial objects.
+#' `resolve_location()`); the stat only accepts spatial objects.
 #' @noRd
 check_location <- function(location, call = rlang::caller_env()) {
   if (is.null(location) || inherits(location, c("sf", "sfc", "bbox"))) {

@@ -56,13 +56,17 @@
    promising. Constraints found: the plot CRS is set by the first sf layer;
    `layer_neatline()` declares `default_crs` from its bbox; `expand` defaults to
    `NULL` (no padding when limits come from data/dist/xlim/ylim).
+   **Finding (ggplot2 4.0.3): (c) is not achievable.** `update_ggplot()` for a
+   Coord replaces `plot@coordinates` unconditionally (it only messages when the
+   existing coord is not `default = TRUE`), so no Coord subclass or `default`
+   flag can survive a later `geom_sf()`. Only (a) and (b) are worth building.
    Keep the existing neatline tests (`tests/testthat/test-layer_neatline.R`) and
    the `layer_mask(neatline = TRUE)` panel test passing.
-2. Housekeeping that is quick: replace `@import rlang` (in
-   `R/maplayer-package.R`) with `importFrom`; fix the unresolved doc-link warnings
-   from `devtools::document()` (for example `resolve_location` in
-   `R/utils-stat-sf.R`, which is `@noRd`/unexported); `R/import-standalone-types-check.R`
-   is a standalone import from `usethis::use_standalone("r-lib/rlang", "types-check")`.
+2. ~~Housekeeping~~ (done): `@import rlang` replaced by an explicit
+   `importFrom` list; doc-link warnings fixed except the three in the generated
+   `R/staticimports.R` (leave; regenerate with staticimports).
+   `R/import-standalone-types-check.R` is a standalone import from
+   `usethis::use_standalone("r-lib/rlang", "types-check")`.
 3. Decide retire/keep for the zero-use layers (lists below), then remove in one
    commit each family. Check other projects that might use `make_location_map()`,
    `make_atlas()`, `make_inset_map()` before deleting.
