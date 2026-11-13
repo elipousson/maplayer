@@ -89,7 +89,7 @@ pak::pkg_install("elipousson/maplayer")
 library(maplayer)
 library(ggplot2)
 library(sf)
-#> Linking to GEOS 3.11.0, GDAL 3.5.3, PROJ 9.1.0; sf_use_s2() is TRUE
+#> Linking to GEOS 3.13.0, GDAL 3.8.5, PROJ 9.5.1; sf_use_s2() is TRUE
 ```
 
 ### Add icons to a map
@@ -113,7 +113,7 @@ nc_map +
   layer_icon(data = nc, icon = "point-start", size = 8)
 ```
 
-<img src="man/figures/README-unnamed-chunk-2-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-2-1.png" alt="" width="100%" />
 
 ### Add a neatline to a map
 
@@ -130,7 +130,7 @@ nc_map +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-3-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-3-1.png" alt="" width="100%" />
 
 `layer_neatline()` can also be used to focus on a specific area of a map
 with the option to apply a buffer as a distance or ratio of the diagonal
@@ -150,7 +150,7 @@ nc_map +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-4-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-4-1.png" alt="" width="100%" />
 
 ### Add labels or numbers to a map
 
@@ -163,7 +163,7 @@ nc_map +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-5-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-5-1.png" alt="" width="100%" />
 
 ``` r
 nc_map +
@@ -176,7 +176,7 @@ nc_map +
   guides(fill = "none")
 ```
 
-<img src="man/figures/README-unnamed-chunk-6-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-6-1.png" alt="" width="100%" />
 
 ### Create a frame around a feature
 
@@ -191,7 +191,7 @@ circle_nc <-
 circle_nc
 ```
 
-<img src="man/figures/README-unnamed-chunk-7-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-7-1.png" alt="" width="100%" />
 
 ### Create an inset map
 
@@ -223,4 +223,4 @@ nc_context +
   )
 ```
 
-<img src="man/figures/README-unnamed-chunk-8-1.png" width="100%" />
+<img src="man/figures/README-unnamed-chunk-8-1.png" alt="" width="100%" />
