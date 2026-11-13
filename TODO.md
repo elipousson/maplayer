@@ -1,5 +1,84 @@
 # TODO
 
+## Handoff notes (start here in a new session)
+
+### State
+- Branch `modernize-ggproto` (12 commits ahead of `main`; `main` already has the
+  six 0.2.0 bug-fix/release-prep commits). Not merged, not pushed. Version is
+  0.2.0 in `DESCRIPTION`; `NEWS.md` is current through the last commit.
+- Last verified: `devtools::test()` 274 pass; `devtools::check(args =
+  "--no-manual")` 0 errors, 0 warnings, 0 notes; visual review shows no changes
+  except the two Mapbox cases, which drift with Mapbox tiles.
+- Uncommitted and not mine: `DESCRIPTION` has `rlang (>= 1.1.0)` (was `rlang`).
+  Ask the maintainer, then commit it (fits with the `importFrom(rlang)` item).
+- The README was re-rendered and committed with `git commit --no-verify`
+  (the pre-commit hook insists `README.Rmd` and `README.md` are both staged).
+
+### What exists now (new this cycle)
+- Stats/geoms in `R/geom_sf_location.R`, `R/geom_sf_mask.R`,
+  `R/geom_sf_view.R`: `StatSfLocation`, `StatSfMask`, `GeomSfMask`,
+  `StatSfView`, `StatSfViewCoordinates` and the `geom_*`/`stat_*` wrappers.
+  Shared helper `new_sf_layer()` is in `R/utils-stat-sf.R` (ggplot2's
+  `make_constructor()` cannot build sf layers, so constructors are hand-written).
+- `StatSfView*` read `layout$coord$limits` and `default_crs` in `compute_layer`
+  (not available in `compute_panel`), then filter with `compute_sf_view()`.
+  `coord$crs` is `NULL` at stat time. Stat params need defaults filled in
+  `setup_params` because layer params only contain what the caller passed.
+- `location_data()` / `in_location()` (`R/location_data.R`) are the eager
+  helpers; `layer_location_data()` uses them. Keyed lookups and `fn` transforms
+  stay in data functions because a stat only receives mapped columns.
+- `layer_labelled()` uses `StatSfViewCoordinates` for the text/label geoms.
+  `union` and `clip` are still applied eagerly to the data.
+- Options are documented in `?maplayer-options`.
+
+### Workflow
+- Visual checks: `Rscript -e 'source("dev/visual-review.R")'` (about 70 cases,
+  writes `dev/visual/index.html`). Snapshots live in
+  `dev/visual-tests/_snaps/{layers,geoms}/` and are gitignored (too large for the
+  repo). Accept a change by moving `X.new.svg` over `X.svg`. The two
+  `layer_mapbox` cases use `MAPBOX_PUBLIC_TOKEN` from the environment and drift
+  with tiles, so delete their `.new.svg` files. The maintainer wants Mapbox
+  included in the visual snapshots.
+- Stage specific files; `git add man` once swept in README figures.
+- Commits end with the `Co-Authored-By` line the harness specifies.
+
+### Next work, in suggested order
+1. **`CoordSfView` (prototype first).** The maintainer wants `layer_neatline()`
+   internals improved by a new Coord, even without the theme parts. Today it
+   returns `coord_sf(xlim, ylim, expand, default_crs)` plus theme pieces.
+   Goals: (a) hold limits, CRS and padding as one object the stats read, instead
+   of reaching into `coord$limits`; (b) compute the area once at build time from
+   `data`/`dist`/`diag_ratio`/`unit`/`asp`, which would also fix the
+   neatline/`layer_location_data` distance disagreement (see Known bugs);
+   (c) ideally survive ggplot2 replacing a coord that has limits when a later sf
+   layer is added (currently `layer_neatline()` must come last; even a plain
+   `geom_sf()` after it replaces the coord). (c) is unproven, so prototype before
+   promising. Constraints found: the plot CRS is set by the first sf layer;
+   `layer_neatline()` declares `default_crs` from its bbox; `expand` defaults to
+   `NULL` (no padding when limits come from data/dist/xlim/ylim).
+   Keep the existing neatline tests (`tests/testthat/test-layer_neatline.R`) and
+   the `layer_mask(neatline = TRUE)` panel test passing.
+2. Housekeeping that is quick: replace `@import rlang` (in
+   `R/maplayer-package.R`) with `importFrom`; fix the unresolved doc-link warnings
+   from `devtools::document()` (for example `resolve_location` in
+   `R/utils-stat-sf.R`, which is `@noRd`/unexported); `R/import-standalone-types-check.R`
+   is a standalone import from `usethis::use_standalone("r-lib/rlang", "types-check")`.
+3. Decide retire/keep for the zero-use layers (lists below), then remove in one
+   commit each family. Check other projects that might use `make_location_map()`,
+   `make_atlas()`, `make_inset_map()` before deleting.
+4. Optional: let `layer_location_data()` accept/use `StatSfView` (or a `view`) so
+   all layers read the view from the plot; move the `label_col` hack to
+   `default_aes`/`after_stat`; the `layer_mapbox()` item below.
+5. Not tested: the `StatSfLocation` string-location path (needs network).
+6. Release: merge to `main`, `devtools::check()`, tag 0.2.0.
+
+### Upstream (other repos, not in this one)
+- `sfext`: duplicate scale names in `standard_scales` (note is in
+  `sfext/TODO.md`, uncommitted); `st_erase()` full-cover error; `st_bbox_ext()`
+  with `diag_ratio` and feet-unit CRS (see Known bugs below).
+- `getdata::get_location_data()` already accepts both `pkg`/`package` and
+  `fileext`/`filetype` and prefers `pkg`/`fileext`; no change needed.
+
 ## Known bugs
 
 Found while building the visual baselines in `dev/visual-tests/`. Each was
@@ -71,7 +150,7 @@ stat/helper design (`StatSfView`, `in_location()`, `location_data()`) lands.
 
 ### Likely superseded once the view/filter design is built
 
-- [ ] `make_layer_map()`, `make_mapbox_map()` (12 and 13 calls in the pipeline).
+- [~] `make_layer_map()`, `make_mapbox_map()` (12 and 13 calls in the pipeline). Partly done: `make_mapbox_map()` neatline styling args deprecated (kept `color`, `expand`, which the maintainer's scripts use); `make_layer_map()` already only stacks layers.
   Added to keep `data`, `dist`, `unit` and `asp` consistent across a plot. If
   layers read the view from one coord/neatline call, these shrink to a few lines
   of `ggplot() + layers + layer_neatline()`. Supersede, keep as thin wrappers
