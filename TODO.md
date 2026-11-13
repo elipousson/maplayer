@@ -84,11 +84,13 @@ stat/helper design (`StatSfView`, `in_location()`, `location_data()`) lands.
   0), so this is only a cleanup that removes the chance of the two drifting
   apart. Changes how `layer_mapbox()` gets its area; test against the two
   Mapbox visual cases.
-- [ ] `layer_location_data()` args `package`/`pkg` and `fileext`/`filetype`
-  (duplicate spellings of the same arg), `layer_fn`, `trim`, `smooth_params`,
+- [x] `layer_location_data()` duplicate spellings `package`/`pkg` and
+  `fileext`/`filetype`: done in 0.2.0 (`package` and `filetype` deprecated,
+  matching `getdata::get_location_data()`).
+- [ ] `layer_location_data()` args `layer_fn`, `trim`, `smooth_params`,
   `shadow_params`, `basemap`, `label_col`. The `fn =` hook is used in the
   pipeline and must survive (as a transform hook in the new helpers).
-- [ ] `layer_location_data(crop = )`: keep the arg but make the default
+- [x] `layer_location_data(crop = )` (done in 0.2.0): keep the arg but make the default
   `FALSE`; filtering, not cropping, is the common case (pipeline uses
   `crop = FALSE` far more than `TRUE`).
 - [ ] `layer_mask()`, `set_mask()`: superseded by `geom_sf_mask()` /
