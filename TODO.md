@@ -3,10 +3,10 @@
 ## Handoff notes (start here in a new session)
 
 ### State
-- Branch `modernize-ggproto` (14 commits ahead of `main`; `main` already has the
+- Branch `modernize-ggproto` (see `git rev-list --count main..HEAD`; was 14 before the 2026-11 session, then +2 of `main`; `main` already has the
   six 0.2.0 bug-fix/release-prep commits). Not merged, not pushed. Version is
   0.2.0 in `DESCRIPTION`; `NEWS.md` is current through the last commit.
-- Last verified: `devtools::test()` 274 pass; `devtools::check(args =
+- Last verified: `devtools::test()` 289 pass; `devtools::check(args =
   "--no-manual")` 0 errors, 0 warnings, 0 notes; visual review shows no changes
   except the two Mapbox cases, which drift with Mapbox tiles.
 - `DESCRIPTION` now requires `rlang (>= 1.1.0)` (committed in `f592954`); the
@@ -29,6 +29,11 @@
   stay in data functions because a stat only receives mapped columns.
 - `layer_labelled()` uses `StatSfViewCoordinates` for the text/label geoms.
   `union` and `clip` are still applied eagerly to the data.
+- `coord_sf_view()` (`R/coord_sf_view.R`): `layer_neatline()` returns it. It
+  is `coord_sf()` with the class `CoordSfView` prepended and a `view` field
+  (`xlim`, `ylim`, `crs`, `bbox`, `has_limits`); it defines no methods of its
+  own. Stats read it through `get_coord_view()`, which also accepts a plain
+  `coord_sf()`. ggplot2 4.0 replaces any coord on `+`, so it must come last.
 - Options are documented in `?maplayer-options`.
 
 ### Workflow
@@ -63,6 +68,20 @@
    flag can survive a later `geom_sf()`. Only (a) and (b) are worth building.
    Keep the existing neatline tests (`tests/testthat/test-layer_neatline.R`) and
    the `layer_mask(neatline = TRUE)` panel test passing.
+1b. Follow-ups from the `CoordSfView` work:
+   - Finish (b): let `location_data()`/`layer_location_data()` and
+     `layer_mapbox()` take the view (`coord$view$bbox`) so the area is computed
+     once; then re-measure the distance table under Known bugs.
+   - Add a direct unit test of `compute_sf_view()`/`view_polygon()` with
+     lon/lat data (the duplicate-vertex bug in `densified_bbox_polygon()` went
+     unnoticed because earlier tests used projected data).
+   - Decide whether `CoordSfView` should become a real ggproto subclass (with
+     methods, e.g. `setup_panel_params` using the view) rather than a class
+     tag, and whether `coord_sf_view()` needs `expand`/`default_crs` tests.
+   - `layer_neatline()` docs still describe the return value as a plain
+     `coord_sf()`; mention `CoordSfView` and the "add last" requirement.
+   - `st_point_on_surface` lon/lat warning in the `layer_location` visual
+     case (pre-existing).
 2. ~~Housekeeping~~ (done): `@import rlang` replaced by an explicit
    `importFrom` list; doc-link warnings fixed except the three in the generated
    `R/staticimports.R` (leave; regenerate with staticimports).
